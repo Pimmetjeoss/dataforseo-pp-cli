@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-21T10:53:20.093641322Z",
+  "printing_press_version": "4.5.2",
+  "api_name": "dataforseo",
+  "display_name": "Dataforseo Documentation",
+  "cli_name": "dataforseo-pp-cli",
+  "owner": "user",
+  "spec_url": "https://raw.githubusercontent.com/dataforseo/OpenApiDocumentation/master/openapi_specification.yaml",
+  "spec_path": "/home/pimmetje/.hermes/profiles/cli/workspace/projects/dataforseo/openapi_specification.yaml",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:c73904b057e143acf571bf681a53131e429218169d9bf2c79a2ca026e0678235",
+  "mcp_binary": "dataforseo-pp-mcp",
+  "mcp_tool_count": 554,
+  "mcp_ready": "full",
+  "api_version": "1.0.0",
+  "auth_type": "api_key",
+  "auth_env_vars": [
+    "DATAFORSEO_USERNAME",
+    "DATAFORSEO_PASSWORD"
+  ]
+}

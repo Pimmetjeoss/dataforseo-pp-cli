@@ -1,0 +1,31 @@
+# Local secrets and config
+.env
+.env.*
+*.pem
+*.key
+*.token
+credentials.json
+config.toml
+
+# Local caches/state
+.cache/
+.cache-*
+data.db
+*.sqlite
+*.sqlite3
+*.db
+
+# Go/test/build scratch
+/tmp/
+coverage.out
+*.test
+
+# Locally built binaries (source + .mcpb bundles are trackable; platform binaries are rebuilt in CI/releases)
+/dataforseo-pp-cli
+/dataforseo-pp-mcp
+/build/stage/bin/
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/

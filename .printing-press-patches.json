@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "applied_at": "2026-05-21",
+  "base_run_id": "2026-05-21T10:53:20.093641322Z",
+  "base_printing_press_version": "4.5.2",
+  "patches": [
+    {
+      "id": "friendly-dataforseo-env-vars",
+      "summary": "Renamed generated DataForSEO auth environment variables to DATAFORSEO_USERNAME and DATAFORSEO_PASSWORD.",
+      "reason": "The official OpenAPI title produced verbose DATAFORSEO_DOCUMENTATION_* names; DataForSEO uses HTTP Basic auth with login/email and API password, so concise names are clearer for agents.",
+      "files": [
+        "README.md",
+        "SKILL.md",
+        "manifest.json",
+        ".printing-press.json",
+        "internal/config/config.go",
+        "internal/mcp/tools.go",
+        "internal/cli/helpers.go",
+        "internal/cli/auth.go",
+        "internal/cli/agent_context.go",
+        "internal/cli/doctor.go"
+      ],
+      "validated_outcome": "go test ./..., dataforseo-pp-cli doctor --json, and help checks pass after the patch."
+    },
+    {
+      "id": "stdin-arbitrary-json-body",
+      "summary": "Allow --stdin request bodies to be any JSON value instead of only JSON objects.",
+      "reason": "DataForSEO POST endpoints commonly expect arrays of task objects; decoding stdin into map[string]any rejects valid array payloads before dry-run/live execution.",
+      "files": [
+        "internal/cli/*.go"
+      ],
+      "validated_outcome": "go test ./... passes; SERP google organic live dry-run accepts an array payload and prints the expected POST request without sending it."
+    }
+  ]
+}
